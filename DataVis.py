@@ -1,9 +1,16 @@
 
 import pandas as pd
 import os
+from dotenv import load_dotenv
 
-# Set your data directory
-data_dir = "/Users/zuhairsaeed/Library/CloudStorage/OneDrive-Personal/SLU/Machine Learning/Order Fullfiment/Data"
+
+# Place to store files
+load_dote
+nv()
+
+data_dir = os.getenv("DATA_DIRECTORY", "./data")
+df = pd.read_csv(os.path.join(data_dir, "merge-csv.com__67eacd10076e0.csv"))
+
 
 # Grab all CSVs in the folder
 csv_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]

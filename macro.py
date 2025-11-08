@@ -8,9 +8,12 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 from thought_philosophy import decide_stations_forecasted
+from odtenv import load_dotenv
+load_dotenv()
 
 # === Paths ===
-data_directory = "/Users/zuhairsaeed/Library/CloudStorage/OneDrive-Personal/SLU/Machine Learning/Order Fullfiment/Data"
+data_dir = os.getenv("DATA_DIRECTORY", "./data")
+df = pd.read_csv(os.path.join(data_dir, "merge-csv.com__67eacd10076e0.csv"))
 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 csv_filename = os.path.join(data_directory, f"order_fulfillment_data_{timestamp}.csv")
 os.makedirs(data_directory, exist_ok=True)
@@ -29,8 +32,8 @@ driver.get("https://gamelytics.net/order-fulfillment-game.html")
 try:
     email_input = WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.NAME, "login-email")))
     password_input = WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.NAME, "login-password")))
-    email_input.send_keys("zuhair.saeed@slu.edu")
-    password_input.send_keys("Batman3504")
+    email_input.send_keys(os.getenv("GAMELYTICS_EMAIL"))
+    password_input.send_keys(os.getenv("GAMELYTICS_PASSWORD"))
 
     login_button = WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, 'button[data-formid="membership-login-form"]'))
